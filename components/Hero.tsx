@@ -1,70 +1,163 @@
+import React, { useState } from 'react';
+import { PERSONAL_INFO, SOCIAL_LINKS } from '../constants';
+import HeroAiCoreVisualization from './HeroAiCoreVisualization';
+import SpiderManLogo from './SpiderManLogo';
+import CreativeMotionHero from './CreativeMotionHero';
+import { Mail, MessageSquare, ArrowRight, Download, MapPin, GraduationCap, Sparkles, Terminal } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from './SocialIcons';
 
-import React from 'react';
-import { SOCIAL_LINKS } from '../constants';
+interface HeroProps {
+  isDarkMode?: boolean;
+}
 
-const Hero: React.FC = () => {
+const Hero: React.FC<HeroProps> = ({ isDarkMode = false }) => {
+  const [heroMode, setHeroMode] = useState<'creative' | 'neural'>('creative');
+
+  if (heroMode === 'creative') {
+    return (
+      <CreativeMotionHero
+        onToggleView={() => setHeroMode('neural')}
+        showToggle={true}
+        isDarkMode={isDarkMode}
+      />
+    );
+  }
+
   return (
-    <div className="relative min-h-screen flex items-center justify-center px-6 pt-20 overflow-hidden">
-      {/* Decorative Background Elements */}
-      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-sky-500/10 rounded-full blur-[100px]"></div>
-      <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-indigo-500/10 rounded-full blur-[100px]"></div>
+    <div className="relative min-h-[92vh] flex flex-col justify-center px-4 sm:px-6 pt-24 pb-12 overflow-hidden">
+      
+      {/* Ambient Radial Lighting Glows */}
+      <div className="absolute top-1/4 -left-20 w-[500px] h-[500px] bg-sky-500/10 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-20 w-[500px] h-[500px] bg-[#FF1744]/10 rounded-full blur-[140px] pointer-events-none" />
 
-         <div className="max-w-4xl w-full relative z-10">
-          <div className="flex flex-col md:flex-row items-center md:items-center gap-12">
-             {/* Left: Avatar */}
-            <div className="flex-shrink-0 w-full md:w-1/3 flex items-center justify-center">
-              <img
-                src="/arjun-profile.png"
-                alt="Arjun GS"
-                className="w-44 h-44 md:w-56 md:h-56 rounded-full object-cover border-4 border-slate-800 shadow-xl transform transition-transform duration-300 hover:scale-105"
-              />
-             </div>
+      {/* Mode Switcher Pill */}
+      <div className="max-w-7xl w-full mx-auto mb-6 flex justify-end z-20">
+        <button
+          type="button"
+          onClick={() => setHeroMode('creative')}
+          className="px-4 py-2 rounded-full bg-slate-900/90 border border-sky-400 text-sky-300 text-xs font-mono flex items-center gap-2 hover:bg-sky-500 hover:text-white transition-all shadow-[0_0_15px_rgba(56,189,248,0.3)] cursor-pointer"
+        >
+          <Sparkles className="w-4 h-4 text-sky-400" />
+          <span>VIEW EDITORIAL HERO (REFERENCE SPEC)</span>
+        </button>
+      </div>
 
-             {/* Right: Content */}
-             <div className="w-full md:w-2/3 text-center md:text-left">
-               <h2 className="text-sky-500 font-mono text-sm tracking-[0.3em] uppercase mb-4 animate-in fade-in slide-in-from-bottom-2 duration-700">
-                 Welcome to my digital space
-               </h2>
-               <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight leading-tight">
-                 Arjun <span className="text-slate-500">GS</span>
-               </h1>
-               <p className="text-xl md:text-2xl text-slate-300 font-light mb-8 max-w-2xl leading-relaxed">
-                 Aspiring <span className="text-sky-400 font-medium">Software Engineer</span> & <span className="text-sky-400 font-medium">Cyber Security Enthusiast</span>.
-               </p>
-               <p className="text-slate-400 mb-10 max-w-xl leading-relaxed">
-                 A motivated Computer Science Engineering student dedicated to applying engineering principles to real-world problems. Passionate about Cyber Security and Machine Learning innovation.
-               </p>
+      <div className="max-w-7xl w-full mx-auto relative z-10 my-auto">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center w-full">
+          
+          {/* Left Column: Headline, Bio, Verification Badges, CTAs, Socials */}
+          <div className="lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left order-1">
+            
+            {/* System Status Eyebrow Badge with Spider-Man Logo */}
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-900/90 border border-[#FF1744]/40 text-xs font-mono mb-6 shadow-[0_0_15px_rgba(255,23,68,0.25)]">
+              <SpiderManLogo size={18} />
+              <span className="text-white font-semibold tracking-wider uppercase text-[11px]">
+                SOFTWARE & SYSTEMS ENGINEERING • EMBEDDED IOT & FULL-STACK
+              </span>
+            </div>
 
-               <div className="flex flex-col sm:flex-row items-center md:items-start justify-start gap-4">
-                 <a
-                   href="#contact"
-                   className="w-full sm:w-auto px-8 py-4 bg-sky-600 hover:bg-sky-500 text-white font-semibold rounded-lg transition-all transform hover:-translate-y-1"
-                 >
-                   Get In Touch
-                 </a>
-                 <a
-                   href="/Arjun_GS_Resume.pdf"
-                   download="Arjun_GS_Resume.pdf"
-                   className="w-full sm:w-auto px-8 py-4 bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold rounded-lg transition-all flex items-center justify-center gap-2"
-                 >
-                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                   </svg>
-                   Download Resume
-                 </a>
-               </div>
+            {/* Display Name */}
+            <h1 className="font-tech text-5xl sm:text-7xl lg:text-8xl font-black text-white tracking-tight uppercase leading-none mb-3">
+              ARJUN <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF1744] to-sky-400">GS</span>
+            </h1>
 
-               <div className="mt-8 md:mt-12 flex items-center space-x-8">
-                 <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-white transition-colors">
-                   <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.744.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                 </a>
-                 <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-white transition-colors">
-                   <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                 </a>
-               </div>
-             </div>
-           </div>
-         </div>
+            {/* Roles Subtitle */}
+            <div className="font-tech text-lg sm:text-2xl font-bold text-sky-400 tracking-wide uppercase mb-6 flex items-center gap-2.5 justify-center lg:justify-start">
+              <span>SOFTWARE & SYSTEMS ENGINEER</span>
+            </div>
+
+            {/* Bio Description */}
+            <p className="text-slate-300 text-base sm:text-lg mb-8 max-w-2xl leading-relaxed font-normal">
+              Computer Science Engineering graduate with hands-on experience in full-stack web development, backend API architecture, embedded IoT systems, cybersecurity, and data analysis.
+            </p>
+
+            {/* Resume Info Verification Pills */}
+            <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-8">
+              <div className="badge-pill px-3.5 py-1.5 rounded-xl text-xs font-mono flex items-center gap-2">
+                <MapPin className="w-3.5 h-3.5 text-sky-400" />
+                <span className="text-slate-200">{PERSONAL_INFO.location}</span>
+              </div>
+              <div className="px-3.5 py-1.5 rounded-xl text-xs font-mono flex items-center gap-2 bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 shadow-[0_0_12px_rgba(16,185,129,0.2)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                <span className="font-semibold">{PERSONAL_INFO.availability}</span>
+              </div>
+              <div className="badge-pill px-3.5 py-1.5 rounded-xl text-xs font-mono flex items-center gap-2">
+                <GraduationCap className="w-3.5 h-3.5 text-indigo-400" />
+                <span className="text-slate-200">{PERSONAL_INFO.educationPill}</span>
+              </div>
+            </div>
+
+            {/* Primary Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8 w-full sm:w-auto">
+              <a
+                href="#projects"
+                className="w-full sm:w-auto px-8 py-3.5 btn-primary rounded-xl font-tech text-sm font-bold uppercase tracking-wider text-center flex items-center justify-center gap-2.5"
+              >
+                <span>EXPLORE PROJECTS</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              <a
+                href="/Arjun_GS_Resume.pdf"
+                download="Arjun_GS_Resume.pdf"
+                className="w-full sm:w-auto px-8 py-3.5 btn-secondary rounded-xl font-tech text-sm font-bold uppercase tracking-wider text-center flex items-center justify-center gap-2.5"
+              >
+                <Download className="w-4 h-4 text-sky-400" />
+                <span>DOWNLOAD RESUME</span>
+              </a>
+            </div>
+
+            {/* Social Network Connections */}
+            <div className="flex items-center justify-center lg:justify-start space-x-3.5">
+              <span className="text-xs uppercase tracking-widest font-mono text-slate-400 mr-1">CONNECT:</span>
+              
+              <a
+                href={SOCIAL_LINKS.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400/50 hover:scale-105 transition-all shadow-sm"
+                title="GitHub Profile"
+              >
+                <GithubIcon className="w-5 h-5" />
+              </a>
+
+              <a
+                href={SOCIAL_LINKS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400/50 hover:scale-105 transition-all shadow-sm"
+                title="LinkedIn Profile"
+              >
+                <LinkedinIcon className="w-5 h-5" />
+              </a>
+
+              <a
+                href={SOCIAL_LINKS.email}
+                className="w-10 h-10 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400/50 hover:scale-105 transition-all shadow-sm"
+                title="Direct Email"
+              >
+                <Mail className="w-5 h-5" />
+              </a>
+
+              <a
+                href={SOCIAL_LINKS.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-center text-slate-300 hover:text-sky-400 hover:border-sky-400/50 hover:scale-105 transition-all shadow-sm"
+                title="WhatsApp Direct Link"
+              >
+                <MessageSquare className="w-5 h-5" />
+              </a>
+            </div>
+
+          </div>
+
+          {/* Right Column: Interactive Neural AI Core Visualization */}
+          <div className="lg:col-span-5 flex items-center justify-center order-2 py-4">
+            <HeroAiCoreVisualization />
+          </div>
+
+        </div>
+      </div>
     </div>
   );
 };
