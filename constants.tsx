@@ -1,243 +1,185 @@
-import { SkillCategory, Project, ExperienceItem, ServiceItem, Certificate, Achievement } from './types';
+import {
+  MetricItem,
+  ServiceItem,
+  ProjectItem,
+  ExperienceItem,
+  SkillCategory,
+} from './types';
 
 export const PERSONAL_INFO = {
   name: 'Arjun GS',
-  title: 'Software & Systems Engineer | Computer Science Graduate',
-  headlineName: 'Arjun GS',
-  dynamicRole: 'Software & Systems Engineer',
-  tagline:
-    'Computer Science Engineering graduate with hands-on experience in full-stack web development, backend API architecture, embedded IoT systems, cybersecurity, and data analysis.',
+  brandLogo: 'Arjun GS',
+  role: 'Software & Systems Engineer & Freelance Developer',
   location: 'Chennai, India',
-  availability: 'Open to Roles & Opportunities',
-  educationPill: 'B.E. in Computer Science Engineering',
   email: 'dhiyaarjun073@gmail.com',
   phone: '+91 8122129005',
-  whatsapp: 'https://wa.me/918122129005',
-  objective:
-    'Computer Science Engineering graduate with hands-on experience in full-stack web development, backend API architecture, embedded IoT systems, cybersecurity, and data analysis. Experienced in engineering scalable web applications, optimizing edge AI models, and implementing robust digital security mechanisms to deliver end-to-end software solutions.',
+  whatsappUrl: 'https://wa.me/918122129005',
+  cvUrl: '/Arjun_GS_CV.pdf',
+  githubUrl: 'https://github.com/ARJUN59052',
+  linkedinUrl: 'https://www.linkedin.com/in/arjun-kumar-763bb6225',
 };
+
+export const HERO_METRICS: MetricItem[] = [
+  { value: '10,000+', label: 'Daily API Requests Handled' },
+  { value: '99.5%', label: 'Production System Uptime' },
+  { value: '30 FPS', label: 'Edge Computer Vision Rate' },
+  { value: '98.8%', label: 'Biometric Auth Accuracy' },
+];
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: 'ml',
-    title: 'Machine Learning',
-    subtitle: 'Predictive Models & Pipelines',
+    id: 'fullstack-dashboards',
+    title: 'Full-Stack Web & Dashboards',
     description:
-      'Architecting end-to-end ML pipelines, feature engineering, and high-accuracy classification algorithms for real-world sensor data.',
-    icon: 'brain',
-    isActive: false,
-    specifications: [
-      'Multi-Sensor Signal Processing & Noise Filtering Pipelines',
-      'Gas Volatile Classification Algorithms with Custom Feature Extraction',
-      'Model Precision Optimization & Cross-Validation Benchmarks',
-      'Scikit-Learn, PyTorch & OpenCV Deep Model Integration',
-      'Real-Time Telemetry Data Ingestion and Inference Pipelines'
-    ],
-    technologies: ['Python', 'PyTorch', 'Scikit-Learn', 'OpenCV', 'Pandas', 'NumPy', 'SciPy'],
-    deliverables: [
-      'Trained ML Classification Models with >95% Benchmark Accuracy',
-      'Automated Data Preprocessing & Feature Extraction Scripts',
-      'Production-Ready Model Artifacts (.pkl / .onnx / .engine)'
-    ]
-  },
-  {
-    id: 'web',
-    title: 'Web Development',
-    subtitle: 'Full-Stack & High-Speed APIs',
-    description:
-      'Building responsive React & Next.js user interfaces backed by robust RESTful FastAPI/Node.js microservices and Supabase integration.',
-    icon: 'code',
-    isActive: false,
-    specifications: [
-      'High-Throughput Asynchronous FastAPI & Node.js Microservices',
-      'Modern Single Page & Server-Rendered React / Next.js Applications',
-      'Real-Time WebSocket & Telemetry Streaming Dashboards',
-      'Supabase Database Schema Design, Row-Level Security & Auth',
-      'Hardware-Software API Gateways for Live Sensor Monitoring'
-    ],
-    technologies: ['React', 'Next.js', 'TypeScript', 'FastAPI', 'Node.js', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
-    deliverables: [
-      'Fully Responsive Modern Web Application Codebase',
-      'Documented OpenAPI / Swagger RESTful Endpoints',
-      'Production Deployment Setup with CI/CD Pipeline Support'
-    ]
-  },
-  {
-    id: 'edu',
-    title: 'Education & Guidance',
-    subtitle: 'Technical Mentorship & Roadmaps',
-    description:
-      'Providing technical direction, structured AI learning roadmaps, and hands-on cybersecurity guidance for engineering teams.',
-    icon: 'graduationCap',
-    isActive: false,
-    specifications: [
-      'Custom Deep Learning & Computer Vision Curriculum Development',
-      'Cybersecurity Threat Assessment Workshops & Digital Forensics',
-      'Hands-On Microcontroller & Edge AI Hardware Labs (Jetson, ESP32)',
-      '1-on-1 Code Audits, Architecture Reviews & Best Practices',
-      'Career Development Guidance for Aspiring AI Developers'
-    ],
-    technologies: ['AI Roadmaps', 'Cybersecurity', 'Edge Hardware Labs', 'Python & C++', 'Code Audits'],
-    deliverables: [
-      'Structured Learning Schedules & Hands-On Project Repositories',
-      'Security Threat Mitigation Checklists & Forensic Guidelines',
-      'Architectural Blueprint Reviews & Performance Optimization Strategies'
-    ]
-  },
-  {
-    id: 'genai',
-    title: 'Generative AI & LLM Engineering',
-    subtitle: 'Autonomous Agents & RAG',
-    description:
-      'Engineering autonomous AI agent workflows, Retrieval-Augmented Generation (RAG), and custom LLM tool-calling integrations.',
-    icon: 'sparkles',
-    isActive: true, // Highlighted card in Miles Morales Red!
-    specifications: [
-      'Autonomous Multi-Agent Systems & Tool-Calling Workflows',
-      'Vector Database Setup (ChromaDB, PGVector) for Dynamic RAG',
-      'Prompt Engineering & Context Window Optimization',
-      'Function Calling & Custom Agentic Tool Integrations',
-      'Structured JSON & Schema-Enforced LLM Output Extraction'
-    ],
-    technologies: ['Gemini API', 'LangChain', 'LlamaIndex', 'FastAPI', 'Vector DBs', 'Python', 'TypeScript'],
-    deliverables: [
-      'Production Autonomous Agent Workflows with Exception Handling',
-      'RAG Knowledge Retrieval Pipeline connected to Custom Data',
-      'Schema-Validated Agent Tool Registries & Test Suites'
-    ]
-  },
-];
-
-export const SKILLS: SkillCategory[] = [
-  {
-    category: 'Programming Languages',
-    items: ['Python', 'C++', 'C', 'TypeScript', 'JavaScript'],
+      'Fast, responsive React/TypeScript web apps, real-time telemetry consoles, and Supabase/Node.js backends.',
+    highlights: ['React & TypeScript UI', 'Real-Time Telemetry Consoles', 'Supabase & Node.js APIs'],
     icon: 'code',
   },
   {
-    category: 'Web & Backend Tech',
-    items: ['React', 'Node.js', 'Vite', 'Supabase', 'RESTful APIs'],
-    icon: 'layers',
-  },
-  {
-    category: 'Systems & Embedded',
-    items: ['IoT Development', 'Microcontrollers', 'ESP32', 'Raspberry Pi', 'Jetson Nano', 'I2C'],
+    id: 'iot-edge-ai',
+    title: 'IoT & Edge AI Systems',
+    description:
+      'ESP32, Raspberry Pi, and Jetson Nano prototyping with OpenCV/YOLO vision and reliable cloud data pipelines.',
+    highlights: ['ESP32 / Pi / Jetson Nano', 'OpenCV & YOLO Inference', 'I2C / UART Cloud Pipelines'],
     icon: 'cpu',
   },
   {
-    category: 'Data & Core CS',
-    items: ['Computer Networks', 'Cybersecurity', 'Data Structures', 'Applied ML', 'Computer Vision'],
+    id: 'freelance-security',
+    title: 'Freelance Web Builds & Security',
+    description:
+      'End-to-end client websites, custom portals, SSL/CSP hardening, and performance optimization.',
+    highlights: ['Custom Client Websites', 'SSL / CSP Hardening', 'Speed & SEO Optimization'],
     icon: 'shield',
-  },
-  {
-    category: 'Tools & Utilities',
-    items: ['Git', 'GitHub', 'VS Code', 'Linux/Bash', 'Adobe Photoshop', 'MS Office'],
-    icon: 'terminal',
   },
 ];
 
-export const PROJECTS: Project[] = [
+export const PROJECTS: ProjectItem[] = [
   {
-    id: 'electronic-nose',
-    title: 'Electronic Nose for Evaluating Seafood Freshness Using Machine Learning',
-    description:
-      'Designed and built an electronic nose system that processes volatile gas sensor array data to automate seafood freshness evaluation. Applied machine learning classification algorithms to extract key features from sensors and predict precise quality levels.',
-    category: 'AI & ML',
-    tags: ['Machine Learning', 'Python', 'Data Science', 'Gas Sensors', 'Edge AI', 'Scikit-Learn'],
-    status: 'Featured AI System',
-    image: '/projects/electronic_nose.jpg',
-    repo: 'https://github.com/ARJUN59052',
-    demo: 'https://github.com/ARJUN59052',
-    highlights: [
-      'Processed volatile gas sensor array telemetry for automated freshness classification',
-      'Applied ML classification models for key feature extraction & real-time predictions',
-      'Leveraged Python data science stack (Pandas, NumPy, Scikit-Learn) for validation',
-    ],
+    id: 'v-star-numerology',
+    title: 'V STAR Numerology & Astrology Platform',
+    summary:
+      'Built and deployed a modern web platform featuring interactive Cosmic Blueprint calculators, Marriage Match compatibility scoring, and automated Chaldean numerology workflows.',
+    category: 'Freelance',
+    tags: ['React', 'TypeScript', 'Tailwind CSS', 'Vercel'],
+    metric: 'Live Production Platform',
+    image: '/projects/v_star_numerology.jpg',
+    liveUrl: 'https://v-star-numerology.vercel.app/',
+  },
+  {
+    id: 'dhiyaas-cloud-kitchen',
+    title: "Dhiyaa's Cloud Kitchen Website & Branding",
+    summary:
+      'Designed a custom mother-and-daughter brand logo and developed a fast, static pre-order vegetarian website tailored for local orders in Dindigul.',
+    category: 'Freelance',
+    tags: ['React', 'Vite', 'Tailwind CSS', 'Branding/UI'],
+    metric: 'Custom Brand + Pre-Order Site',
+    image: '/projects/dhiyaas_cloud_kitchen.jpg',
+  },
+  {
+    id: 'nextgen-astro',
+    title: 'NextGenAstro — Vedic & Nakshatra Platform',
+    summary:
+      'Web platform combining Vedic astrology and Nakshatra numerology insights with structured SEO metadata, responsive layouts, and fast static delivery on Vercel.',
+    category: 'Freelance',
+    tags: ['HTML', 'CSS', 'JavaScript', 'Vercel'],
+    metric: 'GitHub + Live Vercel',
+    image: '/projects/nextgen_astro.jpg',
+    liveUrl: 'https://nextgenastro.vercel.app',
+    githubUrl: 'https://github.com/ARJUN59052/NextGenAstro',
+  },
+  {
+    id: 'nevermiss-ai',
+    title: 'NeverMiss-AI — Rapid Voice & Tracking Platform',
+    summary:
+      'Modern SaaS landing platform with a built-in persistent visitor-tracking cookie pipeline, Express.js logging service, and Supabase database integration.',
+    category: 'Freelance',
+    tags: ['HTML', 'Express.js', 'Supabase', 'Vercel'],
+    metric: 'Full-Stack Tracking + Vercel',
+    image: '/projects/nevermiss_ai.jpg',
+    liveUrl: 'https://never-miss-ai-tau.vercel.app',
+    githubUrl: 'https://github.com/ARJUN59052/NeverMiss-AI',
+  },
+  {
+    id: 'water-monitoring-dashboard',
+    title: 'Water Monitoring Web Dashboard',
+    summary:
+      'Interactive real-time telemetry console processing live field dataset streams; boosted environmental anomaly detection precision to 96.4% and cut rendering latency by 40%.',
+    category: 'Engineering & IoT',
+    tags: ['React', 'TypeScript', 'Vite', 'AI APIs'],
+    metric: '96.4% Detection • -40% Latency',
+    image: '/projects/water_monitoring.jpg',
+    liveUrl: 'https://water-monitoring-system-omega.vercel.app',
+    githubUrl: 'https://github.com/ARJUN59052/Water-Monitoring-System',
+  },
+  {
+    id: 'sortyx-water-monitor',
+    title: 'SortyX-WaterMonitor — Telemetry Console',
+    summary:
+      'Live SortyX water quality monitoring interface built with TypeScript, Vite, and Gemini API integration for real-time environmental telemetry analytics.',
+    category: 'Engineering & IoT',
+    tags: ['React', 'TypeScript', 'Vite', 'Gemini API'],
+    metric: 'Live Telemetry + AI',
+    image: '/projects/sortyx_water_monitor.jpg',
+    liveUrl: 'https://sorty-x-water-monitor.vercel.app',
+    githubUrl: 'https://github.com/ARJUN59052/SortyX-WaterMonitor',
+  },
+  {
+    id: 'online-biometric-voting',
+    title: 'Online Biometric Voting System',
+    summary:
+      'Fault-tolerant full-stack election portal with optical fingerprint verification, achieving 98.8% authentication accuracy with zero duplicate entries.',
+    category: 'Engineering & IoT',
+    tags: ['React', 'TypeScript', 'Supabase'],
+    metric: '98.8% Accuracy • 0 Duplicates',
+    image: '/projects/voting_system.jpg',
+    liveUrl: 'https://online-fingerprint-voting-system.vercel.app',
+    githubUrl: 'https://github.com/ARJUN59052/Online-fingerprint-voting-system-',
+  },
+  {
+    id: 'sortyx-voice-assistant',
+    title: 'SortyX Voice Assistant — AI Receptionist',
+    summary:
+      'AI-powered receptionist dashboard built with Next.js and Recharts that automates call handling, appointment booking, and live schedule analytics.',
+    category: 'Engineering & IoT',
+    tags: ['Next.js', 'React', 'TypeScript', 'Recharts'],
+    metric: 'AI Voice + Scheduling UI',
+    image: '/projects/sortyx_voice_assistant.jpg',
+    githubUrl: 'https://github.com/ARJUN59052/sortyx-voice-assistant',
   },
   {
     id: 'ai-chatbot',
-    title: 'AI-CHATBOT – Intelligent Conversational Assistant',
-    description:
-      'Developed an interactive conversational chatbot to automate user interactions and provide real-time responses. Applied Natural Language Processing (NLP) techniques for text preprocessing, intent recognition, and structured fallback dialogue logic.',
-    category: 'AI & Automation',
-    tags: ['JavaScript', 'Python', 'NLP', 'Conversational AI', 'Automation', 'Intent Recognition'],
-    status: 'Conversational AI',
-    image: '/projects/bag_bot.jpg',
-    repo: 'https://github.com/ARJUN59052/AI-CHATBOT',
-    demo: 'https://github.com/ARJUN59052/AI-CHATBOT',
-    highlights: [
-      'Developed interactive chatbot automating user queries with real-time response generation',
-      'Applied Natural Language Processing (NLP) for text preprocessing & intent classification',
-      'Designed responsive conversation flow architecture with dynamic fallback handling',
-    ],
+    title: 'AI-CHATBOT — Gemini Conversational Assistant',
+    summary:
+      'Interactive conversational web assistant built with React, Vite, and Google Generative AI SDK for real-time automated query handling.',
+    category: 'Engineering & IoT',
+    tags: ['React', 'JavaScript', 'Vite', 'Gemini AI'],
+    metric: 'Real-Time Conversational AI',
+    image: '/projects/ai_chatbot.jpg',
+    liveUrl: 'https://ai-chatbot-nine-psi-59.vercel.app',
+    githubUrl: 'https://github.com/ARJUN59052/AI-CHATBOT',
   },
   {
-    id: 'water-monitoring',
-    title: 'Water Monitoring System',
-    description:
-      'Designed and developed an interactive telemetry dashboard to monitor real-time sensor metrics and track environmental quality. Implemented core application logic and workflows to visualize critical data metrics efficiently.',
-    category: 'AI & IoT',
-    tags: ['React', 'TypeScript', 'Vite', 'Gemini API', 'Environmental Telemetry', 'Tailwind CSS'],
-    status: 'Real-Time Dashboard',
-    image: '/projects/water_monitoring.jpg',
-    repo: 'https://github.com/ARJUN59052/Water-Monitoring-System',
-    demo: 'https://github.com/ARJUN59052/Water-Monitoring-System',
-    highlights: [
-      'Interactive real-time environmental telemetry monitoring dashboard',
-      'Integrated Gemini API for intelligent metric analysis and insights',
-      'High-speed React + TypeScript + Vite architecture with custom UI',
-    ],
+    id: 'electronic-freshness-evaluation',
+    title: 'Electronic Freshness Evaluation System (Hardware + ML)',
+    summary:
+      'Multi-gas sensor array calibrated on empirical seafood spoilage readings; Python ML models reached 94.2% accuracy with 3x faster automated scoring.',
+    category: 'Engineering & IoT',
+    tags: ['Python', 'ML', 'IoT Sensors', 'Embedded C++'],
+    metric: '94.2% ML Accuracy • 3x Faster',
+    image: '/projects/electronic_nose.jpg',
+    githubUrl: 'https://github.com/ARJUN59052',
   },
   {
-    id: 'fingerprint-voting',
-    title: 'Online Fingerprint Voting System',
-    description:
-      'Designed an online voting system with fingerprint biometric authentication to ensure election security and prevent duplicate votes. Built interactive dashboards for real-time poll creation, candidate management, and live election results tracking.',
-    category: 'Full-Stack',
-    tags: ['React', 'TypeScript', 'Supabase', 'Cyber Security', 'Biometrics', 'Node.js'],
-    status: 'Full-Stack Platform',
-    image: '/projects/voting_system.jpg',
-    repo: 'https://github.com/ARJUN59052/Online-fingerprint-voting-system-',
-    demo: 'https://github.com/ARJUN59052/Online-fingerprint-voting-system-',
-    highlights: [
-      'Biometric fingerprint verification for tamper-proof election security',
-      'Real-time poll creation, candidate management, and live election tallying',
-      'Supabase database integration with encrypted authentication handlers',
-    ],
-  },
-  {
-    id: 'threat-forensics',
-    title: 'Autonomous Cybersecurity Threat Assessment & Digital Forensics',
-    description:
-      'Executed hands-on threat assessments, risk analysis, image analysis, and geolocation mapping to extract investigative evidence and harden infrastructure against vulnerabilities.',
-    category: 'AI & Automation',
-    tags: ['Cyber Security', 'Threat Assessment', 'Digital Forensics', 'Cryptography', 'Python'],
-    status: 'Security Pipeline',
-    image: '/projects/cyber_security.jpg',
-    repo: 'https://github.com/ARJUN59052',
-    demo: 'https://github.com/ARJUN59052',
-    highlights: [
-      'Conducted threat assessment & risk mapping across network surfaces',
-      'Digital forensics evidence extraction with geolocation mapping',
-      'Cryptographic enforcement and system protection mechanisms',
-    ],
-  },
-  {
-    id: 'edge-cv-infer',
-    title: 'Edge Computer Vision & Multi-Device Telemetry Inference',
-    description:
-      'Architected, trained, and fine-tuned Computer Vision models (OpenCV, YOLO, Python) deployed on microcontrollers and edge hardware including ESP32, Raspberry Pi, and NVIDIA Jetson Nano.',
-    category: 'AI & Data Science',
-    tags: ['OpenCV', 'YOLO', 'Python', 'NVIDIA Jetson', 'ESP32', 'Raspberry Pi', 'I2C'],
-    status: 'Edge AI Suite',
-    image: '/projects/edge_cv.jpg',
-    repo: 'https://github.com/ARJUN59052',
-    demo: 'https://github.com/ARJUN59052',
-    highlights: [
-      'Trained and optimized YOLO & OpenCV models for edge hardware',
-      'Low-latency model inference on Jetson Nano, Raspberry Pi & ESP32',
-      'Real-time REST APIs & live telemetry monitoring dashboards',
-    ],
+    id: 'developer-portfolio-repo',
+    title: 'Developer Portfolio (GitHub Repository)',
+    summary:
+      'Personal Software & Systems Engineer portfolio engineered with React, TypeScript, Tailwind CSS, Framer Motion, and Vercel continuous deployment.',
+    category: 'Freelance',
+    tags: ['React', 'TypeScript', 'Framer Motion', 'Tailwind CSS'],
+    metric: 'Open-Source Portfolio',
+    image: '/projects/developer_portfolio.jpg',
+    liveUrl: 'https://portfolio-seven-cyan-41.vercel.app',
+    githubUrl: 'https://github.com/ARJUN59052/Portfolio',
   },
 ];
 
@@ -248,21 +190,11 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: 'Chennai',
     period: 'Jun 2026 – Sep 2026',
     type: 'Full-Time',
-    highlights: [
-      {
-        title: 'Backend & API Architecture',
-        text: 'Designed and deployed low-latency Python RESTful APIs and data pipelines handling 10,000+ daily telemetry requests with sub-150ms response times for real-time web monitoring.',
-      },
-      {
-        title: 'Edge Systems & Computer Vision',
-        text: 'Programmed embedded edge hardware (ESP32, Raspberry Pi, Jetson Nano) running OpenCV/YOLO models, achieving 30 FPS processing rates across 5+ deployed sensor units.',
-      },
-      {
-        title: 'Production & Optimization',
-        text: 'Streamlined hardware-software workflows to achieve 99.5% system uptime and reduced debugging cycles by 35% across production deployments.',
-      },
+    bullets: [
+      'Designed low-latency Python RESTful APIs handling 10,000+ daily telemetry requests (<150ms response time).',
+      'Programmed edge hardware (ESP32, Raspberry Pi, Jetson Nano) running OpenCV/YOLO models at 30 FPS across 5+ units.',
+      'Streamlined hardware-software workflows to hit 99.5% uptime and cut debugging cycles by 35%.',
     ],
-    techStack: ['Python', 'RESTful APIs', 'ESP32', 'Raspberry Pi', 'Jetson Nano', 'OpenCV', 'YOLO', 'Telemetry', 'Linux/Bash'],
   },
   {
     role: 'Full-Stack & Embedded Systems Intern',
@@ -270,21 +202,11 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: 'Chennai',
     period: 'Mar 2026 – May 2026',
     type: 'Internship',
-    highlights: [
-      {
-        title: 'Full-Stack Dashboards',
-        text: 'Developed responsive web dashboards using React & Node.js to visualize live telemetry streams across 12+ concurrent sensor channels with <200ms latency.',
-      },
-      {
-        title: 'Hardware Integration',
-        text: 'Architected reliable micro-controller-to-cloud protocols (I2C, UART), reducing packet loss rates to under 0.2% over 100+ hours of continuous transmission.',
-      },
-      {
-        title: 'End-to-End Tracking',
-        text: 'Interfaced physical IoT nodes with web portals, triggering automated real-time alerts for 100% of telemetry boundary events across 500+ testing cycles.',
-      },
+    bullets: [
+      'Built responsive React & Node.js dashboards visualizing live telemetry across 12+ concurrent sensor channels.',
+      'Engineered I2C/UART microcontroller-to-cloud protocols reducing packet loss to under 0.2%.',
+      'Automated live status alerts for 100% of telemetry boundary triggers.',
     ],
-    techStack: ['React', 'Node.js', 'Vite', 'I2C Protocols', 'UART', 'IoT Development', 'Sensor Telemetry'],
   },
   {
     role: 'Cybersecurity Intern',
@@ -292,17 +214,33 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: 'Chennai',
     period: 'Jul 2025',
     type: 'Internship',
-    highlights: [
-      {
-        title: 'Security & Risk Assessment',
-        text: 'Conducted threat modeling and vulnerability assessments across 15+ test network nodes, identifying and patching 8 critical security risks.',
-      },
-      {
-        title: 'Digital Forensics & Tools',
-        text: 'Analyzed digital evidence files and cryptographic routines using specialized forensic frameworks, achieving 100% detection rate on simulated exploit vectors.',
-      },
+    bullets: [
+      'Conducted threat modeling and vulnerability assessments across 15+ test network nodes, patching 8 critical risks.',
+      'Analyzed digital evidence and cryptographic routines achieving 100% detection on simulated exploits.',
     ],
-    techStack: ['Cybersecurity', 'Threat Modeling', 'Vulnerability Assessment', 'Digital Forensics', 'Cryptography', 'Network Security'],
+  },
+];
+
+export const SKILLS: SkillCategory[] = [
+  {
+    category: 'Languages',
+    items: ['Python', 'C++', 'C', 'TypeScript', 'JavaScript'],
+  },
+  {
+    category: 'Web & Backend',
+    items: ['React', 'Node.js', 'Vite', 'Supabase', 'RESTful APIs', 'Tailwind CSS'],
+  },
+  {
+    category: 'Systems & Embedded',
+    items: ['IoT Development', 'ESP32', 'Raspberry Pi', 'Jetson Nano', 'I2C', 'UART'],
+  },
+  {
+    category: 'Data, AI & Security',
+    items: ['Computer Networks', 'Cybersecurity', 'Data Structures', 'Applied ML', 'OpenCV/YOLO'],
+  },
+  {
+    category: 'Tools',
+    items: ['Git', 'GitHub', 'VS Code', 'Linux/Bash', 'Vercel', 'Adobe Photoshop'],
   },
 ];
 
@@ -310,43 +248,4 @@ export const EDUCATION = {
   degree: 'B.E. in Computer Science Engineering',
   institution: 'Dhanalakshmi Srinivasan Engineering College, Perambalur',
   period: '2022 – 2026',
-  badge: 'GRADUATE 2026',
-};
-
-export const CERTIFICATES: Certificate[] = [
-  { name: 'Cyber Security Basics', issuer: 'Guvi', date: '2025', badge: 'VERIFIED' },
-  { name: 'Mastering Black Hat Techniques: Guide to Hacking & Cyber Security', issuer: 'Udemy', date: '2025', badge: 'SECURITY PRO' },
-  { name: 'ADCP - C, C++, Python', issuer: 'Cadd Cae Computer', date: '2024', badge: 'DIPLOMA' },
-];
-
-export const ACHIEVEMENTS: Achievement[] = [
-  {
-    title: 'Edge AI Hardware Deployment',
-    subtitle: 'NVIDIA Jetson & ESP32 Integration',
-    description: 'Successfully engineered low-latency YOLO models operating on edge compute hardware with real-time sensor feedback.',
-    badge: 'EDGE AI MILESTONE',
-    date: '2026',
-  },
-  {
-    title: 'Electronic Nose Freshness Evaluator',
-    subtitle: 'Machine Learning Patent/Project',
-    description: 'Engineered sensor array ML model achieving high precision seafood freshness classification based on volatile gas signatures.',
-    badge: 'ML INNOVATION',
-    date: '2026',
-  },
-  {
-    title: 'Biometric Voting Platform',
-    subtitle: 'Full-Stack Supabase Security System',
-    description: 'Constructed duplicate-proof election voting system integrated with fingerprint authentication and telemetry dashboard.',
-    badge: 'CYBERSECURITY MVP',
-    date: '2025',
-  },
-];
-
-export const SOCIAL_LINKS = {
-  github: 'https://github.com/ARJUN59052',
-  linkedin: 'https://www.linkedin.com/in/arjun-kumar-763bb6225',
-  whatsapp: 'https://wa.me/918122129005',
-  email: 'mailto:dhiyaarjun073@gmail.com',
-  phone: '+91 8122129005',
 };

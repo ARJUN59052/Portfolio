@@ -1,56 +1,40 @@
+export type ProjectFilter = 'All' | 'Freelance' | 'Engineering & IoT';
 
-export interface SkillCategory {
-  category: string;
-  items: string[];
-  icon?: string;
-}
-
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  category: 'AI & ML' | 'AI & IoT' | 'AI & Automation' | 'AI & Data Science' | 'Full-Stack';
-  tags: string[];
-  status?: string;
-  image?: string;
-  repo?: string;
-  demo?: string;
-  highlights?: string[];
-}
-
-export interface ExperienceItem {
-  role: string;
-  company: string;
-  period: string;
-  location?: string;
-  type?: string;
-  highlights: { title?: string; text: string }[];
-  techStack?: string[];
+export interface MetricItem {
+  value: string;
+  label: string;
 }
 
 export interface ServiceItem {
   id: string;
   title: string;
-  subtitle: string;
   description: string;
-  icon: string;
-  isActive?: boolean;
-  specifications?: string[];
-  technologies?: string[];
-  deliverables?: string[];
+  highlights: string[];
+  icon: 'code' | 'cpu' | 'shield';
 }
 
-export interface Certificate {
-  name: string;
-  issuer: string;
-  date?: string;
-  badge?: string;
-}
-
-export interface Achievement {
+export interface ProjectItem {
+  id: string;
   title: string;
-  subtitle: string;
-  description: string;
-  badge: string;
-  date?: string;
+  summary: string;
+  category: 'Freelance' | 'Engineering & IoT';
+  tags: string[];
+  metric: string;
+  image?: string;
+  liveUrl?: string;
+  githubUrl?: string;
+}
+
+export interface ExperienceItem {
+  role: string;
+  company: string;
+  location: string;
+  period: string;
+  type: 'Full-Time' | 'Internship';
+  bullets: string[];
+}
+
+export interface SkillCategory {
+  category: string;
+  items: string[];
 }

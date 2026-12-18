@@ -1,179 +1,86 @@
 import React from 'react';
-import { PERSONAL_INFO, EDUCATION } from '../constants';
-import SpiderManLogo from './SpiderManLogo';
-import { Cpu, Eye, Code2, Shield, Radio, Activity, CheckCircle2, Award } from 'lucide-react';
-
-const engineeringDomains = [
-  { name: 'Web & Backend Architecture', icon: Code2, desc: 'React, Node.js, Vite, Supabase, RESTful APIs', status: 'ACTIVE' },
-  { name: 'Embedded Systems & IoT', icon: Activity, desc: 'ESP32, Raspberry Pi, Jetson Nano, I2C, UART', status: 'DEPLOYED' },
-  { name: 'Computer Vision & Applied ML', icon: Eye, desc: 'OpenCV, YOLO, 30 FPS Processing, Sensor Telemetry', status: 'ACTIVE' },
-  { name: 'Cybersecurity & Forensics', icon: Shield, desc: 'Threat Modeling, Vulnerability Patching, Cryptography', status: 'VERIFIED' },
-  { name: 'Data & Core Computer Science', icon: Cpu, desc: 'Computer Networks, Data Structures, Applied ML', status: 'ACTIVE' },
-  { name: 'Microcontroller Integration', icon: Radio, desc: '<0.2% Packet Loss Over 100+ Hours Transmission', status: 'INTEGRATED' },
-];
+import { MapPin, GraduationCap, Briefcase, Sparkles, Download } from 'lucide-react';
+import { EDUCATION, PERSONAL_INFO } from '../constants';
 
 const About: React.FC = () => {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6">
-      
-      {/* Section Header */}
-      <div
-        className="relative text-center mb-16 flex flex-col items-center justify-center"
-      >
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-[#0C5A44]/30 text-xs font-mono text-[#0C5A44] mb-3 shadow-sm">
-          <SpiderManLogo size={16} />
-          <span className="tracking-wider uppercase font-bold text-[#0C5A44]">ENGINEER PROFILE & CAPABILITIES</span>
-        </div>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-display font-black text-[#161D26] tracking-tight mb-4 uppercase">
-          Engineering Profile & Core Expertise
-        </h2>
-        <p className="text-[#475569] max-w-2xl mx-auto text-sm sm:text-base font-normal">
-          Computer Science Engineering graduate experienced in scalable web applications, backend API architecture, embedded IoT systems, cybersecurity, and data analysis.
-        </p>
-        <div className="w-20 h-1 bg-[#0C5A44] mx-auto mt-4 rounded-full"></div>
-      </div>
-
-      {/* Profile Spotlight Grid: Studio Portrait + Objective */}
-      <div className="grid lg:grid-cols-12 gap-8 items-stretch mb-8">
-        
-        {/* Left Column: Authentic Professional Portrait Card */}
-        <div
-          className="lg:col-span-5 tech-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between overflow-hidden relative group"
-        >
-          <div className="relative rounded-2xl overflow-hidden aspect-[4/5] w-full border border-[#0C5A44]/15 bg-[#F5F2EB] mb-6 shadow-md flex items-center justify-center">
-            <img
-              src="/arjun-cutout.png"
-              alt="Arjun GS - Software & Systems Engineer"
-              className="w-full h-full object-contain object-bottom group-hover:scale-105 transition-transform duration-500 drop-shadow-lg"
-            />
-            
-            {/* Overlay Status Badge */}
-            <div className="absolute bottom-4 left-4 right-4 p-3 rounded-xl bg-white/95 border border-[#0C5A44]/20 backdrop-blur-md flex items-center justify-between shadow-lg">
-              <div>
-                <div className="font-tech text-sm font-bold text-[#161D26] tracking-wide">
-                  ARJUN GS
-                </div>
-                <div className="font-mono text-[10px] text-[#0C5A44] font-semibold">
-                  SOFTWARE & SYSTEMS ENGINEER
-                </div>
+    <section id="about" className="py-14 sm:py-20 lg:py-24 bg-transparent border-t border-white/10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+        <div className="grid lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+          {/* Portrait Card */}
+          <div className="lg:col-span-5 flex justify-center">
+            <div className="relative w-full max-w-[280px] sm:max-w-sm rounded-2xl bg-[#031022]/80 border border-white/25 p-5 sm:p-6 pb-0 overflow-hidden shadow-xl">
+              <div className="flex items-center justify-between mb-4">
+                <span className="font-mono text-xs font-semibold text-white">
+                  {PERSONAL_INFO.location}
+                </span>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-100 font-mono text-[11px] font-semibold">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                  B.E. CSE
+                </span>
               </div>
-              <span className="px-2.5 py-1 rounded-full bg-[#E6F0EB] text-[#0C5A44] border border-[#0C5A44]/30 text-[9.5px] font-mono font-bold flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0C5A44] animate-ping"></span>
-                <span>VERIFIED</span>
-              </span>
+              <div className="aspect-[4/3.8] sm:aspect-[4/4.3] flex items-end justify-center">
+                <img
+                  src="/arjun-portrait.png"
+                  alt="Arjun GS — Software & Systems Engineer"
+                  className="w-full h-full object-contain object-bottom drop-shadow-[0_12px_28px_rgba(2,11,24,0.65)]"
+                />
+              </div>
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-xs font-mono text-[#64748B] pt-3 border-t border-[#0C5A44]/15">
-            <span>DEGREE PROGRAM</span>
-            <span className="text-[#161D26] font-semibold">{EDUCATION.degree}</span>
-          </div>
-        </div>
-
-        {/* Right Column: Professional Summary & Verified Pillars */}
-        <div
-          className="lg:col-span-7 tech-card p-6 sm:p-8 rounded-3xl flex flex-col justify-between"
-        >
-          <div>
-            <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#0C5A44]/15">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#E6F0EB] border border-[#0C5A44]/30 flex items-center justify-center text-[#0C5A44] shadow-sm">
-                  <Cpu className="w-5 h-5" />
-                </div>
-                <div>
-                  <h3 className="font-tech text-xl font-bold text-[#161D26]">PROFESSIONAL SUMMARY</h3>
-                  <span className="font-mono text-xs text-[#0C5A44] font-semibold">B.E. COMPUTER SCIENCE GRADUATE (2022 – 2026)</span>
-                </div>
-              </div>
-              <span className="hidden sm:inline-flex px-3 py-1 bg-[#E6F0EB] text-[#0C5A44] border border-[#0C5A44]/30 text-[10.5px] font-mono font-bold rounded-full">
-                PRODUCTION READY
-              </span>
-            </div>
-
-            <p className="text-[#334155] text-sm sm:text-base leading-relaxed mb-6 font-normal">
-              {PERSONAL_INFO.objective}
+          {/* Bio & Highlights */}
+          <div className="lg:col-span-7 bg-[#031022]/80 border border-white/25 rounded-2xl p-5 sm:p-8 shadow-xl">
+            <span className="inline-block font-mono text-xs font-semibold uppercase tracking-wider text-sky-200 bg-sky-400/20 border border-sky-300/40 px-3 py-1 rounded-full mb-4">
+              About Me
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-white mb-5">
+              Bridging Full-Stack Software, Embedded Hardware &amp; Real-World Product Delivery.
+            </h2>
+            <p className="font-inter text-base text-white leading-relaxed mb-4">
+              I&apos;m a Computer Science Engineering graduate passionate about building reliable systems from the metal up to the browser. Whether it&apos;s designing low-latency Python telemetry APIs, deploying computer vision models on Jetson Nano and ESP32, or shipping clean React &amp; TypeScript web applications for freelance clients, I focus on measurable speed, reliability, and polish.
+            </p>
+            <p className="font-inter text-base text-white/95 leading-relaxed mb-8">
+              I partner with engineering teams for full-time Software, Embedded, and AI roles, and collaborate directly with founders and local businesses to design and launch fast, modern web platforms.
             </p>
 
-            <div className="space-y-3.5 mb-6">
-              <div className="flex items-start gap-3 p-3.5 rounded-xl bg-[#F8F6F2] border border-[#0C5A44]/15">
-                <CheckCircle2 className="w-5 h-5 text-[#0C5A44] flex-shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-[#161D26] font-bold text-sm block">Backend API Architecture & Full-Stack Web</span>
-                  <span className="text-[#64748B] text-xs">Python RESTful APIs and data pipelines handling 10,000+ daily telemetry requests with sub-150ms response times.</span>
-                </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
+              <div className="p-3.5 sm:p-4 rounded-xl bg-white/[0.08] border border-white/15">
+                <Briefcase className="w-4 h-4 text-sky-300 mb-2" />
+                <div className="text-[11px] sm:text-xs font-mono text-sky-200 uppercase mb-0.5">Focus</div>
+                <div className="text-xs sm:text-sm font-semibold text-white">Full-Stack &amp; Systems</div>
               </div>
-
-              <div className="flex items-start gap-3 p-3.5 rounded-xl bg-[#F8F6F2] border border-[#0C5A44]/15">
-                <CheckCircle2 className="w-5 h-5 text-[#0C5A44] flex-shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-[#161D26] font-bold text-sm block">Embedded IoT Systems & Edge Computer Vision</span>
-                  <span className="text-[#64748B] text-xs">Microcontrollers (ESP32, Raspberry Pi, Jetson Nano) running OpenCV/YOLO models at 30 FPS across 5+ deployed units.</span>
-                </div>
+              <div className="p-3.5 sm:p-4 rounded-xl bg-white/[0.08] border border-white/15">
+                <GraduationCap className="w-4 h-4 text-sky-300 mb-2" />
+                <div className="text-[11px] sm:text-xs font-mono text-sky-200 uppercase mb-0.5">Education</div>
+                <div className="text-xs sm:text-sm font-semibold text-white">{EDUCATION.period}</div>
               </div>
-
-              <div className="flex items-start gap-3 p-3.5 rounded-xl bg-[#F8F6F2] border border-[#0C5A44]/15">
-                <CheckCircle2 className="w-5 h-5 text-[#0C5A44] flex-shrink-0 mt-0.5" />
-                <div>
-                  <span className="text-[#161D26] font-bold text-sm block">Cybersecurity Forensics & Digital Defense</span>
-                  <span className="text-[#64748B] text-xs">Threat modeling across 15+ network nodes, patching 8 critical vulnerabilities, and cryptographic routines with 100% exploit detection.</span>
-                </div>
+              <div className="col-span-2 sm:col-span-1 p-3.5 sm:p-4 rounded-xl bg-white/[0.08] border border-white/15">
+                <MapPin className="w-4 h-4 text-sky-300 mb-2" />
+                <div className="text-[11px] sm:text-xs font-mono text-sky-200 uppercase mb-0.5">Location</div>
+                <div className="text-xs sm:text-sm font-semibold text-white">{PERSONAL_INFO.location}</div>
               </div>
             </div>
-          </div>
 
-          <div className="pt-4 border-t border-[#0C5A44]/15 flex items-center justify-between text-xs font-mono text-[#64748B]">
-            <span>INSTITUTION</span>
-            <span className="text-[#0C5A44] font-bold truncate ml-2">{EDUCATION.institution}</span>
-          </div>
-        </div>
-
-      </div>
-
-      {/* Engineering Domain Modules Grid */}
-      <div
-        className="tech-card p-6 sm:p-8 rounded-3xl"
-      >
-        <div className="flex items-center justify-between mb-6 pb-4 border-b border-[#0C5A44]/15">
-          <div className="flex items-center gap-2">
-            <Award className="w-5 h-5 text-[#0C5A44]" />
-            <h3 className="font-tech text-xl font-bold text-[#161D26] tracking-wide">
-              CORE TECHNICAL DOMAINS
-            </h3>
-          </div>
-          <span className="font-mono text-xs text-[#0C5A44] font-bold bg-[#E6F0EB] px-2.5 py-1 rounded-full border border-[#0C5A44]/20">
-            6 ACTIVE DISCIPLINES
-          </span>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {engineeringDomains.map((domain) => {
-            const IconComponent = domain.icon;
-            return (
-              <div
-                key={domain.name}
-                className="p-4 rounded-2xl bg-[#F8F6F2] border border-[#0C5A44]/15 hover:border-[#0C5A44] hover:shadow-md transition-all group"
-              >
-                <div className="flex items-center justify-between mb-2">
-                  <div className="p-2 rounded-xl bg-[#E6F0EB] text-[#0C5A44] group-hover:scale-110 transition-transform">
-                    <IconComponent className="w-4 h-4" />
-                  </div>
-                  <span className="text-[9.5px] font-mono font-bold text-[#0C5A44] bg-white px-2 py-0.5 rounded border border-[#0C5A44]/25 shadow-xs">
-                    {domain.status}
-                  </span>
-                </div>
-                <div className="font-tech text-sm font-bold text-[#161D26] tracking-wide group-hover:text-[#0C5A44] transition-colors">
-                  {domain.name}
-                </div>
-                <div className="text-xs font-mono text-[#64748B] mt-1">
-                  {domain.desc}
-                </div>
+            <div className="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="flex items-start sm:items-center gap-2 text-xs font-mono text-white leading-relaxed">
+                <Sparkles className="w-3.5 h-3.5 text-sky-300 shrink-0 mt-0.5 sm:mt-0" />
+                <span>Available immediately for full-time engineering roles and select freelance builds.</span>
               </div>
-            );
-          })}
+
+              <a
+                href={PERSONAL_INFO.cvUrl}
+                download="Arjun_GS_CV.pdf"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-400/15 border border-sky-300/35 text-xs font-semibold text-sky-200 hover:bg-sky-400/25 hover:border-sky-300/60 transition-colors shrink-0"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download CV (PDF)</span>
+              </a>
+            </div>
+          </div>
         </div>
       </div>
-
-    </div>
+    </section>
   );
 };
 
