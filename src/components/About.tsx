@@ -1,6 +1,6 @@
 import React from 'react';
 import { MapPin, GraduationCap, Briefcase, Sparkles, Download } from 'lucide-react';
-import { EDUCATION, PERSONAL_INFO } from '../constants';
+import ProfileData from '../data/profile';
 
 const About: React.FC = () => {
   return (
@@ -12,7 +12,7 @@ const About: React.FC = () => {
             <div className="relative w-full max-w-[280px] sm:max-w-sm rounded-2xl bg-[#031022]/80 border border-white/25 p-5 sm:p-6 pb-0 overflow-hidden shadow-xl">
               <div className="flex items-center justify-between mb-4">
                 <span className="font-mono text-xs font-semibold text-white">
-                  {PERSONAL_INFO.location}
+                  Chennai, India
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-sky-400/20 border border-sky-300/40 text-sky-100 font-mono text-[11px] font-semibold">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -21,7 +21,7 @@ const About: React.FC = () => {
               </div>
               <div className="aspect-[4/3.8] sm:aspect-[4/4.3] flex items-end justify-center">
                 <img
-                  src="/arjun-portrait.png"
+                  src={ProfileData.img}
                   alt="Arjun GS — Software & Systems Engineer"
                   className="w-full h-full object-contain object-bottom drop-shadow-[0_12px_28px_rgba(2,11,24,0.65)]"
                 />
@@ -53,12 +53,12 @@ const About: React.FC = () => {
               <div className="p-3.5 sm:p-4 rounded-xl bg-white/[0.08] border border-white/15">
                 <GraduationCap className="w-4 h-4 text-sky-300 mb-2" />
                 <div className="text-[11px] sm:text-xs font-mono text-sky-200 uppercase mb-0.5">Education</div>
-                <div className="text-xs sm:text-sm font-semibold text-white">{EDUCATION.period}</div>
+                <div className="text-xs sm:text-sm font-semibold text-white">2022 – 2026</div>
               </div>
               <div className="col-span-2 sm:col-span-1 p-3.5 sm:p-4 rounded-xl bg-white/[0.08] border border-white/15">
                 <MapPin className="w-4 h-4 text-sky-300 mb-2" />
                 <div className="text-[11px] sm:text-xs font-mono text-sky-200 uppercase mb-0.5">Location</div>
-                <div className="text-xs sm:text-sm font-semibold text-white">{PERSONAL_INFO.location}</div>
+                <div className="text-xs sm:text-sm font-semibold text-white">Chennai, India</div>
               </div>
             </div>
 
@@ -69,7 +69,7 @@ const About: React.FC = () => {
               </div>
 
               <a
-                href={PERSONAL_INFO.cvUrl}
+                href={ProfileData.cv}
                 download="Arjun_GS_CV.pdf"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sky-400/15 border border-sky-300/35 text-xs font-semibold text-sky-200 hover:bg-sky-400/25 hover:border-sky-300/60 transition-colors shrink-0"
               >

@@ -1,40 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arjun GS | Software &amp; Systems Engineer &amp; Freelance Developer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#020B18">
+    <title>Arjun GS | Software &amp; Systems Engineer</title>
     <meta name="description" content="Portfolio of Arjun GS — Software & Systems Engineer and Freelance Developer specializing in React, TypeScript, Python, IoT edge hardware, and applied AI.">
     <meta name="keywords" content="Arjun GS, Software Engineer, Systems Engineer, Freelance Developer, React, TypeScript, Python, ESP32, Raspberry Pi, Jetson Nano, IoT, Applied AI">
 
-    <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
-                        inter: ['Inter', 'system-ui', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
+                        inter: ['"Inter"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
                     },
                     colors: {
-                        oceanDeep: '#020B18',
-                        oceanSurface: 'rgba(4, 18, 37, 0.55)',
-                        accent: '#38BDF8',
-                    }
+                        canvas: 'var(--sc-canvas)',
+                        surface: 'var(--sc-surface)',
+                        'surface-strong': 'var(--surface-strong)',
+                        ink: 'var(--sc-ink)',
+                        'ink-soft': 'var(--sc-ink-soft)',
+                        line: 'var(--line)',
+                        'line-strong': 'var(--line-strong)',
+                        accent: 'var(--sc-accent)',
+                        'accent-ink': 'var(--sc-accent-ink)',
+                    },
                 },
             },
-        }
+        };
+    </script>
+    <script>
+        (function () {
+            if ('scrollRestoration' in history) {
+                history.scrollRestoration = 'manual';
+            }
+            if (window.location.hash) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+            window.scrollTo(0, 0);
+            document.documentElement.dataset.theme = 'dark';
+            try {
+                localStorage.removeItem('portfolio-theme');
+            } catch (e) {}
+        })();
     </script>
     <link rel="stylesheet" href="/index.css">
 </head>
-<body class="bg-[#020B18] text-[#F8FAFC] antialiased selection:bg-sky-400/25 selection:text-sky-200">
+<body class="bg-[#020B18] text-ink antialiased selection:bg-sky-400/25 selection:text-sky-200">
     <div id="root"></div>
     <script type="module" src="/index.tsx"></script>
 </body>

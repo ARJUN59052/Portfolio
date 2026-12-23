@@ -1,86 +1,503 @@
-html {
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-  background-color: #020B18;
-  color: #F8FAFC;
+/* ==========================================================================
+   Oceanic Semi-Transparent Design Tokens (Matches Ocean Sea Theme Across All Sections)
+   ========================================================================== */
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  color-scheme: dark;
+  --sc-canvas: rgba(2, 11, 24, 0.55);
+  --sc-surface: rgba(3, 16, 34, 0.8);
+  --surface-strong: rgba(7, 29, 58, 0.88);
+  --sc-ink: #ffffff;
+  --sc-ink-soft: #e2e8f0;
+  --sc-accent: #38bdf8;
+  --sc-accent-ink: #020b18;
+  --line: rgba(255, 255, 255, 0.22);
+  --line-strong: rgba(125, 211, 252, 0.45);
+  --glass-bg: rgba(3, 16, 34, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.22);
+  --glass-shadow: 0 20px 35px -20px rgba(2, 11, 24, 0.8);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --gutter: clamp(1.15rem, 4.5vw, 4.5rem);
+  --section-space: clamp(3rem, 6.8vw, 7.25rem);
 }
 
-body {
-  background-color: #020B18;
-  color: #F8FAFC;
-  overflow-x: hidden;
-  overscroll-behavior-y: none;
-  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+.App {
+  min-height: 100svh;
+  color: var(--sc-ink);
+  overflow-x: clip;
 }
 
-/* Oceanic Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
+/* ==========================================================================
+   Lenis Smooth Scroll + Radial Theme Transition + Gravity Drop Exit
+   ========================================================================== */
+html.lenis,
+html.lenis body {
+  height: auto;
 }
 
-::-webkit-scrollbar-track {
-  background: #020B18;
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(56, 189, 248, 0.35);
-  border-radius: 9999px;
-  border: 2px solid #020B18;
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(56, 189, 248, 0.65);
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.gravity-char {
+  display: inline-block;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+.menu-drawer--dropping .gravity-char {
+  animation: menu-gravity-drop 0.68s cubic-bezier(0.42, 0, 0.85, 0.55) var(--gd, 0s) forwards;
+}
+
+@keyframes menu-gravity-drop {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--gx, 8px), var(--gy, 780px), 0) rotate(var(--gr, 18deg));
+    opacity: 0;
+  }
+}
+
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+  will-change: clip-path;
+  animation: theme-radial-reveal 0.68s cubic-bezier(0.28, 0.72, 0.12, 1) both;
+}
+
+@keyframes theme-radial-reveal {
+  0% {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 44px));
+  }
+  100% {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 44px));
+  }
+}
+
+[data-theme="dark"] .theme-icon-moon,
+[data-theme="light"] .theme-icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .code-glyph-canvas {
+  filter: invert(1);
 }
 
 .text-crisp {
   text-shadow: 0 2px 12px rgba(2, 11, 24, 0.88), 0 1px 3px rgba(2, 11, 24, 0.95);
 }
 
-/* Smooth infinite marquee for moving skill icons */
-@keyframes skill-marquee-left {
-  0% {
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 105px;
+  background-color: #020b18;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #020b18;
+  color: var(--sc-ink);
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  overscroll-behavior-y: none;
+}
+
+p:not(.font-mono) {
+  font-family: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.wrap {
+  width: min(calc(100% - var(--gutter) * 2), 1180px);
+  margin-inline: auto;
+}
+
+.section-pad {
+  padding-block: var(--section-space);
+}
+
+/* ==========================================================================
+   Oceanic Semi-Transparent Card Surfaces (Zero Heavy Backdrop Blur Lag)
+   ========================================================================== */
+.liquid-glass {
+  background: var(--sc-surface);
+  border: 1px solid var(--line);
+  box-shadow: var(--glass-shadow);
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.22s ease, transform 0.3s var(--ease);
+}
+
+@media (hover: hover) {
+  .liquid-glass-interactive:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+  }
+}
+
+/* Masked Letter Entrance Animation */
+.hero-letter-window {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+@keyframes heroLetterRise {
+  from {
+    transform: translate3d(0, 108%, 0);
+    opacity: 0;
+  }
+  to {
     transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
+    opacity: 1;
   }
 }
 
-@keyframes skill-marquee-right {
-  0% {
-    transform: translate3d(-50%, 0, 0);
+.hero-letter-rise {
+  display: inline-block;
+  animation: heroLetterRise 0.72s var(--ease) both;
+}
+
+/* Lightweight GPU-only scroll entry reveal */
+.sc-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.sc-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020b18;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.65);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   Hero Monumental Two-Line Display & Single Travelling Portrait Dock
+   ========================================================================== */
+.hero {
+  height: 100svh;
+  min-height: 580px;
+  position: relative;
+}
+
+.hero-title {
+  text-align: center;
+  margin: 0;
+  font-size: min(10.6vw, 18.5svh, 150px);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--sc-ink);
+}
+
+.hero-portrait-anchor {
+  width: clamp(148px, 28svh, 265px);
+  aspect-ratio: 20 / 23;
+  border-radius: 12px;
+  pointer-events: auto;
+  display: block;
+}
+
+.bio-portrait-anchor {
+  aspect-ratio: 20 / 23;
+  border-radius: 16px;
+}
+
+/* 3D Travelling Portrait Surface */
+.portrait-face {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-strong);
+}
+
+.portrait-face-front img,
+.portrait-face-front canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.portrait-face-back {
+  transform: rotateY(180deg);
+}
+
+.portrait-face-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   Interactive 3D Project Folder Cards (Oceanic Glass)
+   ========================================================================== */
+.project-folder {
+  text-align: left;
+  width: 100%;
+  color: var(--sc-ink);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: block;
+  cursor: pointer;
+}
+
+.folder-scene {
+  perspective: 900px;
+  height: 248px;
+  display: block;
+  position: relative;
+  contain: layout style;
+}
+
+.folder-back {
+  position: absolute;
+  inset: 58px 8px 16px;
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.folder-back::before {
+  content: "";
+  position: absolute;
+  top: -21px;
+  left: -1px;
+  width: 44%;
+  height: 26px;
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 10px 14px 0 0;
+}
+
+.folder-paper {
+  position: absolute;
+  top: 52px;
+  left: 11%;
+  right: 11%;
+  height: 160px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--sc-surface);
+  transform-origin: 50% 100%;
+  transition: transform 0.35s var(--ease);
+}
+
+.folder-paper-back {
+  transform: translate(-11px, -5px) rotate(-8deg);
+  padding: 14px;
+}
+
+.folder-paper-preview {
+  transform: translate(9px, -2px) rotate(5deg);
+  padding: 6px;
+  overflow: hidden;
+}
+
+.folder-paper-preview img {
+  width: 100%;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.folder-paper-front {
+  transform: translateY(16px) rotate(-2deg);
+  padding: 14px;
+}
+
+.folder-front {
+  position: absolute;
+  inset: 102px 0 8px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--sc-surface);
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  transform-origin: 50% 100%;
+  transition: transform 0.35s var(--ease), border-color 0.2s ease;
+  box-shadow: var(--glass-shadow);
+}
+
+.folder-front::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: -1px;
+  width: 46%;
+  height: 17px;
+  border: 1px solid var(--line-strong);
+  border-bottom: 0;
+  border-radius: 9px 12px 0 0;
+  background: var(--sc-surface);
+}
+
+@media (hover: hover) {
+  .project-folder:hover .folder-paper-back {
+    transform: translate(-18px, -22px) rotate(-13deg);
   }
-  100% {
-    transform: translate3d(0, 0, 0);
+  .project-folder:hover .folder-paper-preview {
+    transform: translate(14px, -26px) rotate(7deg);
+  }
+  .project-folder:hover .folder-paper-front {
+    transform: translateY(-8px) rotate(-3deg);
+  }
+  .project-folder:hover .folder-front {
+    transform: rotateX(-16deg) translateY(3px);
+    border-color: var(--sc-accent);
   }
 }
 
-@keyframes skill-float {
-  0%, 100% {
-    transform: translateY(0px);
+/* ==========================================================================
+   Skill Mosaic (Oceanic Glass Tiles)
+   ========================================================================== */
+.skills-type-mosaic {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.skills-type-mosaic li {
+  border: 1px solid var(--line);
+  background: var(--sc-surface);
+  color: var(--sc-ink);
+  border-radius: 4px;
+  padding: 10px 14px;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.25s var(--ease), border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.skills-type-mosaic li.skill-highlight {
+  background: var(--sc-accent);
+  color: var(--sc-accent-ink);
+  border-color: var(--sc-accent);
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .skills-type-mosaic li:hover {
+    background: var(--sc-accent);
+    color: var(--sc-accent-ink);
+    border-color: var(--sc-accent);
+    transform: translateY(-2px);
   }
-  50% {
-    transform: translateY(-3px);
+}
+
+@media (max-width: 700px) {
+  .hero-title {
+    font-size: min(10.8vw, 11.5svh);
   }
-}
-
-.animate-skill-left {
-  animation: skill-marquee-left 18s linear infinite;
-  will-change: transform;
-}
-
-.animate-skill-right {
-  animation: skill-marquee-right 18s linear infinite;
-  will-change: transform;
-}
-
-.skill-marquee-group:hover .animate-skill-left,
-.skill-marquee-group:hover .animate-skill-right {
-  animation-play-state: paused;
+  .hero-portrait-anchor {
+    width: clamp(138px, 28svh, 200px);
+  }
+  .folder-scene {
+    height: 236px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-skill-left,
-  .animate-skill-right {
+  .sc-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .hero-letter-rise {
     animation: none;
+  }
+  .folder-paper,
+  .folder-front {
+    transition: none;
   }
 }

@@ -9,8 +9,15 @@ import {
   Server,
   ShieldCheck,
 } from 'lucide-react';
-import { HERO_METRICS, PERSONAL_INFO } from '../constants';
-import { CARD_HOVER_TRANSITION, EASE_OUT_EXPO } from '../src/components/motion';
+import ProfileData from '../data/profile';
+import { EDITORIAL_EASE } from './motion/MotionPrimitives';
+
+const HERO_METRICS = [
+  { value: '10,000+', label: 'Daily API Requests Handled' },
+  { value: '99.5%', label: 'Production System Uptime' },
+  { value: '30 FPS', label: 'Edge Computer Vision Rate' },
+  { value: '98.8%', label: 'Biometric Auth Accuracy' },
+];
 
 interface ParsedMetric {
   target: number;
@@ -105,14 +112,18 @@ const Hero: React.FC = () => {
     e.preventDefault();
     const target = document.getElementById(id);
     if (target) {
-      const top = target.getBoundingClientRect().top + window.scrollY - 72;
-      window.scrollTo({ top, behavior: 'smooth' });
+      if (window.__lenis) {
+        window.__lenis.scrollTo(target, { offset: -72, duration: 1.05 });
+      } else {
+        const top = target.getBoundingClientRect().top + window.scrollY - 72;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
     }
   };
 
   return (
     <section
-      id="top"
+      id="hero"
       className="relative overflow-hidden bg-transparent pt-8 sm:pt-14 lg:pt-20 pb-12 sm:pb-16 lg:pb-20"
     >
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
@@ -124,7 +135,7 @@ const Hero: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0, ease: EASE_OUT_EXPO }}
+              transition={{ duration: 0.45, delay: 0, ease: EDITORIAL_EASE }}
               className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#041225]/75 border border-sky-300/40 text-sky-100 text-[11px] sm:text-sm font-semibold mb-4 sm:mb-5 max-w-full"
             >
               <span className="relative flex h-2.5 w-2.5 shrink-0">
@@ -138,14 +149,14 @@ const Hero: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.46, delay: 0.04, ease: EASE_OUT_EXPO }}
+              transition={{ duration: 0.46, delay: 0.04, ease: EDITORIAL_EASE }}
               className="mb-3"
             >
               <h1 className="text-3xl sm:text-5xl lg:text-[4.25rem] font-extrabold tracking-tight text-white leading-none text-crisp">
-                {PERSONAL_INFO.name}
+                {ProfileData.name}
               </h1>
               <p className="mt-2 font-mono text-[11px] sm:text-sm font-semibold uppercase tracking-[0.14em] text-sky-300 text-crisp">
-                {PERSONAL_INFO.role}
+                Software &amp; Systems Engineer &amp; Freelance Developer
               </p>
             </motion.div>
 
@@ -153,7 +164,7 @@ const Hero: React.FC = () => {
             <motion.h2
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.48, delay: 0.08, ease: EASE_OUT_EXPO }}
+              transition={{ duration: 0.48, delay: 0.08, ease: EDITORIAL_EASE }}
               className="text-xl sm:text-3xl lg:text-[2.5rem] font-bold tracking-tight text-white leading-[1.18] sm:leading-[1.15] mb-4 sm:mb-5 text-crisp"
             >
               Engineering scalable web apps, real-time dashboards &amp;{' '}
@@ -166,7 +177,7 @@ const Hero: React.FC = () => {
             <motion.p
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.48, delay: 0.16, ease: EASE_OUT_EXPO }}
+              transition={{ duration: 0.48, delay: 0.16, ease: EDITORIAL_EASE }}
               className="font-inter text-sm sm:text-lg text-white leading-relaxed max-w-2xl mb-6 sm:mb-8 text-crisp"
             >
               Hi, I&apos;m <span className="font-semibold text-white">Arjun GS</span> — a
@@ -178,14 +189,14 @@ const Hero: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.48, delay: 0.24, ease: EASE_OUT_EXPO }}
+              transition={{ duration: 0.48, delay: 0.24, ease: EDITORIAL_EASE }}
               className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 sm:gap-4"
             >
               <motion.a
                 href="#projects"
                 onClick={(e) => scrollToSection(e, 'projects')}
                 whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+                transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
                 className="col-span-2 sm:col-span-1 group inline-flex items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-xl bg-sky-400 text-slate-950 text-sm font-semibold shadow-[0_8px_24px_-6px_rgba(56,189,248,0.5)] hover:bg-sky-300 transition-colors"
               >
                 <span>View My Work</span>
@@ -196,7 +207,7 @@ const Hero: React.FC = () => {
                 href="#contact"
                 onClick={(e) => scrollToSection(e, 'contact')}
                 whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+                transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
                 className="inline-flex items-center justify-center gap-2 px-4 sm:px-6 py-3 rounded-xl bg-[#041225]/75 border border-white/30 text-white text-xs sm:text-sm font-semibold hover:bg-[#041225]/90 hover:border-sky-300/60 transition-colors"
               >
                 <Mail className="w-4 h-4 text-sky-300 shrink-0" />
@@ -204,10 +215,10 @@ const Hero: React.FC = () => {
               </motion.a>
 
               <motion.a
-                href={PERSONAL_INFO.cvUrl}
+                href={ProfileData.cv}
                 download="Arjun_GS_CV.pdf"
                 whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+                transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
                 className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-xl bg-[#041225]/75 border border-white/30 text-xs sm:text-sm font-semibold text-white hover:border-sky-300/60 hover:text-sky-200 transition-colors"
               >
                 <Download className="w-4 h-4 text-sky-300 shrink-0" />
@@ -220,7 +231,7 @@ const Hero: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.32, ease: EASE_OUT_EXPO }}
+            transition={{ duration: 0.5, delay: 0.32, ease: EDITORIAL_EASE }}
             className="lg:col-span-5 relative w-full max-w-xl mx-auto lg:max-w-none pt-2 sm:pt-4 pb-2 sm:pb-4 sm:px-2"
           >
             {/* Floating Badge: Top-Right */}
@@ -339,7 +350,7 @@ const Hero: React.FC = () => {
           ref={metricsRef}
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4, ease: EASE_OUT_EXPO }}
+          transition={{ duration: 0.5, delay: 0.4, ease: EDITORIAL_EASE }}
           className="mt-10 sm:mt-14 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
         >
           {HERO_METRICS.map((metric, idx) => {

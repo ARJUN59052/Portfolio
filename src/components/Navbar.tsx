@@ -1,14 +1,15 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Download } from 'lucide-react';
-import { PERSONAL_INFO } from '../constants';
-import { EASE_OUT_EXPO } from '../src/components/motion';
+import ProfileData from '../data/profile';
+import { EDITORIAL_EASE } from './motion/MotionPrimitives';
 
 const NAV_LINKS = [
   { label: 'About', href: '#about' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
-  { label: 'Freelance', href: '#freelance' },
+  { label: 'Freelance', href: '#services' },
   { label: 'Skills', href: '#skills' },
   { label: 'Contact', href: '#contact' },
 ];
@@ -18,6 +19,8 @@ const Navbar: React.FC = () => {
   const [activeSection, setActiveSection] = useState('');
   const [isScrolled, setIsScrolled] = useState(false);
   const clickLockUntilRef = useRef<number>(0);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -62,17 +65,34 @@ const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const scrollToElement = (target: HTMLElement) => {
+    if (window.__lenis) {
+      window.__lenis.scrollTo(target, { offset: -72, duration: 1.0 });
+    } else {
+      const top = target.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  };
+
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setIsMenuOpen(false);
     const id = href.slice(1);
+    clickLockUntilRef.current = Date.now() + 1050;
+    setActiveSection(id);
+
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) scrollToElement(el);
+      }, 120);
+      return;
+    }
+
     const target = document.getElementById(id);
     if (target) {
-      clickLockUntilRef.current = Date.now() + 700;
-      setActiveSection(id);
-      const top = target.getBoundingClientRect().top + window.scrollY - 72;
-      window.scrollTo({ top, behavior: 'smooth' });
-      window.history.replaceState(null, '', href);
+      scrollToElement(target);
     }
   };
 
@@ -91,11 +111,19 @@ const Navbar: React.FC = () => {
           onClick={(e) => {
             e.preventDefault();
             setActiveSection('');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (location.pathname !== '/') {
+              navigate('/');
+              return;
+            }
+            if (window.__lenis) {
+              window.__lenis.scrollTo(0, { duration: 1.0 });
+            } else {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
           }}
           className="text-xl sm:text-2xl font-extrabold tracking-tight text-white text-crisp hover:text-sky-200 transition-colors"
         >
-          {PERSONAL_INFO.name}
+          {ProfileData.name}
         </a>
 
         {/* Center/Right: Desktop & Tablet Navigation Links with Sliding Active Indicator */}
@@ -109,16 +137,14 @@ const Navbar: React.FC = () => {
                 href={link.href}
                 onClick={(e) => handleLinkClick(e, link.href)}
                 className={`relative py-1.5 text-sm font-semibold transition-colors duration-200 text-crisp ${
-                  isActive
-                    ? 'text-sky-300'
-                    : 'text-white hover:text-sky-200'
+                  isActive ? 'text-sky-300' : 'text-white hover:text-sky-200'
                 }`}
               >
                 <span>{link.label}</span>
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-indicator"
-                    transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
+                    transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
                     className="absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-sky-400"
                   />
                 )}
@@ -130,10 +156,10 @@ const Navbar: React.FC = () => {
         {/* Right: CV Download + Status Pill + Mobile Toggle */}
         <div className="flex items-center gap-2 sm:gap-2.5">
           <motion.a
-            href={PERSONAL_INFO.cvUrl}
+            href={ProfileData.cv}
             download="Arjun_GS_CV.pdf"
             whileTap={{ scale: 0.98 }}
-            transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+            transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
             className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold hover:bg-white/15 hover:border-sky-300/50 hover:text-sky-200 transition-colors"
           >
             <Download className="w-3.5 h-3.5 text-sky-300" />
@@ -144,7 +170,7 @@ const Navbar: React.FC = () => {
             href="#contact"
             onClick={(e) => handleLinkClick(e, '#contact')}
             whileTap={{ scale: 0.98 }}
-            transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+            transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
             className="hidden lg:inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#041225]/75 border border-sky-300/40 text-sky-100 text-xs font-semibold hover:bg-sky-400/20 hover:border-sky-300/60 transition-colors"
           >
             <span className="relative flex h-2 w-2">
@@ -174,7 +200,7 @@ const Navbar: React.FC = () => {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+            transition={{ duration: 0.22, ease: EDITORIAL_EASE }}
             className="md:hidden border-t border-white/15 bg-[#031022]/95 px-4 py-4 space-y-1.5"
           >
             {NAV_LINKS.map((link) => {
@@ -195,7 +221,7 @@ const Navbar: React.FC = () => {
               );
             })}
             <a
-              href={PERSONAL_INFO.cvUrl}
+              href={ProfileData.cv}
               download="Arjun_GS_CV.pdf"
               onClick={() => setIsMenuOpen(false)}
               className="mt-2 flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white text-xs font-semibold"
