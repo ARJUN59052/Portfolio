@@ -49,8 +49,12 @@ const Contact: React.FC = () => {
     const toastId = toast.loading('Sending message to Arjun...');
 
     let sent = false;
+    const web3formsKey =
+      ContactData.web3formsKey ||
+      (import.meta.env.VITE_WEB3FORMS_KEY as string | undefined) ||
+      '';
 
-    if (ContactData.web3formsKey) {
+    if (web3formsKey) {
       try {
         const res = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
@@ -59,7 +63,7 @@ const Contact: React.FC = () => {
             Accept: 'application/json',
           },
           body: JSON.stringify({
-            access_key: ContactData.web3formsKey,
+            access_key: web3formsKey,
             name,
             email,
             subject: `[Portfolio] ${subject} - from ${name}`,
@@ -67,7 +71,7 @@ const Contact: React.FC = () => {
           }),
         });
         const data = await res.json();
-        if (data.success) {
+        if (data.success === true || data.success === 'true') {
           sent = true;
         }
       } catch (err) {
@@ -94,11 +98,11 @@ const Contact: React.FC = () => {
           }),
         });
 
-        if (res.ok) {
-          const rawText = await res.text();
-          if (rawText.includes('"success":"true"') || rawText.includes('"message":')) {
-            sent = true;
-          }
+        const data = await res.json().catch(() => null);
+        if (res.ok && data && (data.success === true || data.success === 'true')) {
+          sent = true;
+        } else if (data?.message) {
+          console.warn('FormSubmit response:', data.message);
         }
       } catch (err) {
         console.warn('FormSubmit attempt error:', err);
@@ -118,7 +122,7 @@ const Contact: React.FC = () => {
       setSubmissionFallback(null);
     } else {
       toast.update(toastId, {
-        render: 'Server gateway busy. Choose your instant 1-click option below!',
+        render: 'Choose 1-Click Gmail or WhatsApp below to deliver your message directly!',
         type: 'info',
         isLoading: false,
         autoClose: 6000,
